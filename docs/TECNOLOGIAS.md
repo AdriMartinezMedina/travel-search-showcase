@@ -27,7 +27,29 @@
 
 | Herramienta | Uso |
 | --- | --- |
-| **JUnit 5** + **MockMvc** + **AssertJ** | 19 tests de integración y unitarios |
+| **JUnit 5** + **MockMvc** + **AssertJ** | Tests de integración (aplicación completa) y unitarios |
 | **GitHub Actions** | `./mvnw verify` y build de la imagen Docker en cada push |
 | **Docker** | Imagen JRE mínima con usuario sin privilegios |
 | **Vercel** (Container runtime) | Hosting de la demo pública a partir del `Dockerfile` |
+
+## Instalación y configuración
+
+**Requisitos**: **Java 21** o superior (Maven se descarga con el *wrapper* `mvnw`). Para la consola web, Node 22+ y
+npm. Docker es opcional. Una vez por clon, activa el hook de Git: `git config core.hooksPath .githooks`.
+
+```bash
+./mvnw spring-boot:run           # API en http://localhost:8080 con H2 en memoria y datos de ejemplo
+cd frontend && npm install && npm start   # consola en http://localhost:4200
+```
+
+Sin variables de entorno funciona en local (H2 en memoria, consola de H2 en `/h2-console`). En producción:
+
+| Variable | Para qué |
+| --- | --- |
+| `DATABASE_URL` | PostgreSQL (`postgresql://usuario:clave@host/bd`); la convierte `DatabaseUrlEnvironmentPostProcessor` |
+| `DATABASE_URL_UNPOOLED` | Conexión directa para Flyway (cerrojo de sesión) |
+| `PORT` | Puerto del contenedor (8080) |
+| `SPRING_H2_CONSOLE_ENABLED` | `false` en producción |
+| `DEMO_RESET_TOKEN` | Activa `POST /api/demo/reset` (reinicio diario); el mismo valor como secreto del repositorio |
+
+Detalle de Vercel, Neon y Docker en [DESPLIEGUE.md](./DESPLIEGUE.md).
