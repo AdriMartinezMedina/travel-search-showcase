@@ -25,16 +25,20 @@ feature/…       ●●          ●●       hotfix/… (sale de master)
 
 ### Protección de `master` y `develop`
 
-En GitHub hay una regla (*Settings → Rules → Rulesets*, «master y develop solo por pull request») que en las dos ramas:
-
-- obliga a entrar por **pull request** (sin aprobaciones obligatorias: trabajo solo, pero el cambio queda revisado y con la CI pasada);
-- impide **borrarlas** y los **push forzados**.
+El código está en un **repositorio privado** y GitHub no aplica reglas de protección de ramas en repositorios privados
+con la cuenta gratuita. Por eso la protección es **local**: el *hook* `.githooks/pre-commit`
+rechaza cualquier commit hecho directamente en `master` o `develop`. Se activa una vez por clon con `git config core.hooksPath .githooks`.
 
 Además:
 
 - `develop` es la rama por defecto: las *pull requests* apuntan ahí sin tener que elegirla.
-- Las ramas se borran solas al fusionar su *pull request*.
-- Se permiten **Squash and merge** (para `feature/*`) y **Create a merge commit** (para `release/*` y `hotfix/*`). *Rebase and merge* está desactivado.
+- Las ramas se borran solas al fusionar su *pull request*. Por eso **nunca** se abre una *pull request* cuyo origen sea
+  `master` o `develop`: al fusionarla, GitHub borraría esa rama (pasó en Lumbre con la v1.10.0 y la v1.10.1).
+- Se permiten **Squash and merge** (para `feature/*`) y **Create a merge commit** (para `release/*`, `hotfix/*` y
+  `sync/*`). *Rebase and merge* está desactivado.
+
+El escaparate público (`<proyecto>-showcase`, sin código) sí tiene el *ruleset* «master y develop solo por pull
+request» de GitHub.
 
 ### Nombres de las ramas
 
@@ -103,10 +107,20 @@ MINOR; arreglos, PATCH.
    git tag -a vX.Y.Z -m "Versión X.Y.Z"
    git push origin vX.Y.Z
    ```
-4. Devuelve `master` a `develop` (trae el cambio de número de versión), también con **Create a merge commit**:
+4. Devuelve los cambios a `develop` desde una rama temporal `sync/vX.Y.Z` sacada de `master` (nunca con una
+   *pull request* cuyo origen sea `master`), también con **Create a merge commit**:
    ```bash
-   gh pr create --base develop --head master --title "master → develop tras la versión X.Y.Z" --body "Sincroniza develop con la versión publicada."
+   git switch master && git pull
+   git switch -c sync/vX.Y.Z
+   git push -u origin sync/vX.Y.Z
+   gh pr create --base develop --head sync/vX.Y.Z --title "master → develop tras la versión X.Y.Z" --body "Sincroniza develop con la versión publicada."
    ```
+5. Actualiza el escaparate público con la documentación y capturas de la versión:
+   ```bash
+   node scripts/sync-showcase.mjs
+   ```
+   Copia a `<proyecto>-showcase` lo que indica `showcase.config.json` (README, `docs/`, capturas), sin código, y lo
+   fusiona allí siguiendo también Git Flow.
 
 ---
 
@@ -123,8 +137,8 @@ git push -u origin hotfix/X.Y.Z
 gh pr create --base master --fill
 ```
 
-Después, igual que en una versión: fusión con **Create a merge commit**, etiqueta `vX.Y.Z` y *pull request*
-de `master` a `develop`.
+Después, igual que en una versión: fusión con **Create a merge commit**, etiqueta `vX.Y.Z`, rama `sync/vX.Y.Z` hacia
+`develop` y escaparate.
 
 ---
 
@@ -132,5 +146,5 @@ de `master` a `develop`.
 
 | Rama | Resultado |
 |---|---|
-| `master` | **Producción** en Vercel: [travel-search-api.vercel.app](https://travel-search-api.vercel.app), con la base de datos de la demo (Neon) |
+| `master` | **Producción** en Vercel: [travel-api.adrianmartinezmedina.dev](https://travel-api.adrianmartinezmedina.dev), con la base de datos de la demo (Neon) |
 | `develop`, `feature/*`, `release/*` | **Nada.** Solo despliega `master`: el resto de ramas está desactivado en `vercel.json` (`git.deploymentEnabled`), porque el plan Hobby permite 100 despliegues al día para toda la cuenta y el 04/12/2026 las vistas previas lo agotaron (24 h sin poder desplegar). La CI de GitHub ya construye cada rama; para una vista previa puntual, `vercel` desde la CLI. |

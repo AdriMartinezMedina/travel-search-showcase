@@ -13,13 +13,13 @@ Todo el código y los datos son propios: aerolíneas y hoteles son ficticios.
 > **In English:** a REST API to search and book flights and hotels, built with Java 21 and Spring Boot 4.
 > It includes availability rules, concurrency control, validation with RFC 9457 error responses,
 > integration tests, Swagger docs, Docker and CI. Run it with `./mvnw spring-boot:run` and open
-> `http://localhost:8080/swagger-ui.html`, or try the live demo at https://travel-search-api.vercel.app.
-> A web console (Angular) to use and test the API is live at https://travel-search-web.vercel.app.
+> `http://localhost:8080/swagger-ui.html`, or try the live demo at https://travel-api.adrianmartinezmedina.dev.
+> A web console (Angular) to use and test the API is live at https://travel.adrianmartinezmedina.dev.
 
 🌐 **Demo en vivo:**
 
-- **Consola web:** [travel-search-web.vercel.app](https://travel-search-web.vercel.app): busca, reserva y prueba el API desde el navegador.
-- **API (Swagger UI):** [travel-search-api.vercel.app](https://travel-search-api.vercel.app).
+- **Consola web:** [travel.adrianmartinezmedina.dev](https://travel.adrianmartinezmedina.dev): busca, reserva y prueba el API desde el navegador.
+- **API (Swagger UI):** [travel-api.adrianmartinezmedina.dev](https://travel-api.adrianmartinezmedina.dev).
 
 El primer acceso tras un rato sin uso tarda unos segundos en arrancar.
 
@@ -31,7 +31,7 @@ En [`frontend/`](./frontend) hay una aplicación **Angular 22 + Angular Material
 peticiones a mano: buscar y reservar vuelos y hoteles, consultar y cancelar reservas, y un **Explorador del API**
 (tipo Postman) con escenarios de error preparados, cURL y registro de todas las llamadas.
 
-**Pruébala en vivo:** [travel-search-web.vercel.app](https://travel-search-web.vercel.app).
+**Pruébala en vivo:** [travel.adrianmartinezmedina.dev](https://travel.adrianmartinezmedina.dev).
 
 ![Consola web: inicio con el estado del API](docs/webapp-home.png)
 
@@ -63,10 +63,13 @@ Abre http://localhost:4200. Detalles en [frontend/README.md](./frontend/README.m
 
 | Documento | Contenido |
 | --- | --- |
+| `AGENTS.md` | Contexto para IA y para retomar el desarrollo |
 | [docs/FUNCIONALIDADES.md](./docs/FUNCIONALIDADES.md) | Endpoints, reglas de negocio y errores |
 | [docs/TECNOLOGIAS.md](./docs/TECNOLOGIAS.md) | Lenguajes, stack y herramientas |
 | [docs/ARQUITECTURA.md](./docs/ARQUITECTURA.md) | Paquetes, flujo de una petición y decisiones técnicas |
 | [docs/DESPLIEGUE.md](./docs/DESPLIEGUE.md) | Vercel (contenedor y consola web), Docker y producción |
+| [docs/ROADMAP.md](./docs/ROADMAP.md) | Fase 0 de homogeneización y fases siguientes |
+| [docs/ESTANDARES.md](./docs/ESTANDARES.md) | Estándares de código comunes a todos mis proyectos |
 | [frontend/README.md](./frontend/README.md) | Consola web: páginas, arquitectura y scripts |
 | [CONTRIBUTING.md](./CONTRIBUTING.md) | Ramas (`master`, `develop`, `feature/*`) y cómo publicar |
 
@@ -159,4 +162,4 @@ Consola web: Angular 22 · TypeScript · Angular Material 3 · RxJS · Vitest
 ## Autor
 
 **Adrián Martínez Medina** — desarrollador de software en Palma de Mallorca.
-[Portfolio](https://adrimartinezmedina.github.io/react-portfolio-cv/) · [GitHub](https://github.com/AdriMartinezMedina)
+[Portfolio](https://adrianmartinezmedina.dev/) · [GitHub](https://github.com/AdriMartinezMedina)
