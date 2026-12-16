@@ -43,7 +43,7 @@ el mismo repositorio:
 
 - *Root Directory*: `frontend`. El resto lo toma de `frontend/vercel.json`: `npm run build`
   y salida en `dist/frontend/browser`.
-- *Rewrites*: `/api/*`, `/actuator/*` y `/v3/api-docs` van a `https://travel-search-api.vercel.app`; cualquier otra
+- *Rewrites*: `/api/*`, `/actuator/*` y `/v3/api-docs` van a `https://travel-api.adrianmartinezmedina.dev`; cualquier otra
   ruta, a `index.html` (rutas de la SPA). Para el navegador todo es el mismo origen, así que el API no necesita CORS.
 - Si el API cambia de dominio, basta con cambiar esas tres *rewrites* y `apiPublicUrl` en
   `frontend/src/environments/environment.ts` (enlaces a Swagger UI y al contrato OpenAPI).
